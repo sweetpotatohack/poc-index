@@ -8,7 +8,7 @@
 
 - **Индивидуальные проверенные CVE-репозитории:** 15
 - **2Shell 2026 per-CVE репозитории:** 49 (✅ проверено в Docker-лабе: 5; 🧪 PoC в репо без Docker-проверки: 1; 📄 разбор + ссылки на публичные PoC: 43)
-- **Каталоги/агрегаторы:** 3
+- **Каталоги/агрегаторы:** 4
 - **Дополнительные PoC/инструменты:** 2
 - **Всего индивидуальных CVE-репозиториев в таблицах:** 65
 - **Срез:** 2026-12-18
@@ -110,6 +110,7 @@
 | [iis-cve-2025-2026](https://github.com/sweetpotatohack/iis-cve-2025-2026) | Каталог 51 CVE IIS/HTTP.sys 2025–2026 + сканер, PoC/верификаторы, Docker-эмулятор IIS 10.0, infra-проверки. | IIS 8.5–10.0 / HTTP.sys (Windows Server 2012–2025), Windows 10/11; DoS-векторы (13 удалённых CVE) исключены из тестирования. | 28 remote / 23 local CVE каталога; 2 KEV (CVE-2026-105519, CVE-2026-145705); RCE/OOB, path equivalence, smuggling, shortname, methods; поведенческие подтверждения 105519/124162. | HTTP(S) доступ к IIS/эмулятору; Python 3.10+; Docker — для лабы; на прод — письменное разрешение; RCE/OOB на реальном IIS только patch-level + MSRC. | 📚 каталог/сканер; PoC для 12 тестируемых CVE (эмулятор), DoS не тестируется |
 | [ad-vulns-2025-2026](https://github.com/sweetpotatohack/ad-vulns-2025-2026) | Каталог 200 CVE Microsoft AD / Windows Domain Services 2025–2026 (AD DS, Kerberos, Netlogon, AD CS, AD FS, LDAP, NTLM, GPO, DC, SMB) + разборы, публичные PoC и план тестирования. | Windows Server AD DS/AD CS/AD FS/DC и компоненты (2025–2026); 36 Windows-only CVE в очереди на проверку. | 3 KEV (CVE-2026-56155, CVE-2025-33073, CVE-2025-24054), 6 CVSS≥9, 15 unauth network RCE, 20 с публичными PoC; статус research-only. | Для реальной проверки — Windows Server VM (AD DS/AD CS/AD FS) со снапшотом до патча; есть лёгкая Samba AD DC лаба для разведки/инструментов (Microsoft CVE не воспроизводит). | 📚 research-only (Windows-only CVE), Samba light lab |
 | `2shell-2026` (private) | Агрегатор 20 семейств / 49 CVE / 11 KEV (*2Shell 2026): каталог, Docker-лабы и проверенные PoC (WP2Shell, KindaRails2Shell, PHP2Shell и др.). | 2026 *2Shell семейства (49 CVE); per-CVE репозитории перечислены в разделе 2. | 11 CVE в CISA KEV; impact зависит от семейства (RCE/DoS/утечки). | Зависит от семейства; публичные per-CVE репозитории — в таблице выше. | 🔒 private (агрегатор) |
+| [CVE-2026-159651](https://github.com/sweetpotatohack/CVE-2026-159651) | Разбор supply-chain backdoor в anacron (CVE-2026-159651): скрытый SHA-256 payload в readtab.c, IoC, read-only скрипт детекта (не PoC эксплуатации). | anacron 2.3-46 … 2.3-53 (Debian testing/sid, Ubuntu 26.10 2.3-50ubuntu1, Kali Rolling); исправлено 2.3-53.1 (реверт коммита 2ae4c002). | CVE-2026-159651, CVSS 7.0 High, CWE-506: root-выполнение 4096-байтного payload с SHA-256 d7f2db… при запуске anacron от root; оригинальный payload неизвестен, ~1 год в цепочке поставок. | Локальный доступ к /tmp (создать anacron-XXXXXXX 4096 байт с конкретным SHA-256 — payload неизвестен) + установленный уязвимый anacron, запущенный от root. Для детекта: доступ к хосту/образу. | 📚 research/detection (не PoC; наш хост не затронут — anacron не установлен) |
 
 ## 4. Дополнительные PoC и инструменты эксплуатации
 

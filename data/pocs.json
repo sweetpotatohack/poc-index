@@ -1011,6 +1011,17 @@
       "impact": "Выполнение команд ОС от пользователя PostgreSQL (обычно `postgres`) с чтением вывода через тот же коннект; не CVE, злоупотребление штатной функцией.",
       "requirements": "Сетевой доступ к PostgreSQL/5432; валидные креды с суперпользователем или правом `pg_execute_server_program`; `psycopg2` на атакующей машине; `base64` на сервере БД.",
       "status": "🧰 инструмент эксплуатации"
+    },
+    {
+      "category": "catalog",
+      "name": "CVE-2026-159651",
+      "repo": "CVE-2026-159651",
+      "url": "https://github.com/sweetpotatohack/CVE-2026-159651",
+      "what": "Разбор supply-chain backdoor в anacron (CVE-2026-159651): скрытый SHA-256 payload в readtab.c, IoC, read-only скрипт детекта (не PoC эксплуатации).",
+      "affected": "anacron 2.3-46 … 2.3-53 (Debian testing/sid, Ubuntu 26.10 2.3-50ubuntu1, Kali Rolling); исправлено 2.3-53.1 (реверт коммита 2ae4c002).",
+      "impact": "CVE-2026-159651, CVSS 7.0 High, CWE-506: root-выполнение 4096-байтного payload с SHA-256 d7f2db… при запуске anacron от root; оригинальный payload неизвестен, ~1 год в цепочке поставок.",
+      "requirements": "Локальный доступ к /tmp (создать anacron-XXXXXXX 4096 байт с конкретным SHA-256 — payload неизвестен) + установленный уязвимый anacron, запущенный от root. Для детекта: доступ к хосту/образу.",
+      "status": "📚 research/detection (не PoC; наш хост не затронут — anacron не установлен)"
     }
   ]
 }

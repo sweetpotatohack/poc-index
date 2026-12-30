@@ -2,7 +2,7 @@
   "meta": {
     "title": "Индекс PoC и security-research репозиториев",
     "owner": "sweetpotatohack",
-    "generated": "2026-12-18",
+    "generated": "2026-12-30",
     "note": "Только авторизованное тестирование. Данные собраны из локальных README/metadata и GitHub-списка репозиториев."
   },
   "entries": [
@@ -1022,6 +1022,17 @@
       "impact": "CVE-2026-159651, CVSS 7.0 High, CWE-506: root-выполнение 4096-байтного payload с SHA-256 d7f2db… при запуске anacron от root; оригинальный payload неизвестен, ~1 год в цепочке поставок.",
       "requirements": "Локальный доступ к /tmp (создать anacron-XXXXXXX 4096 байт с конкретным SHA-256 — payload неизвестен) + установленный уязвимый anacron, запущенный от root. Для детекта: доступ к хосту/образу.",
       "status": "📚 research/detection (не PoC; наш хост не затронут — anacron не установлен)"
+    },
+    {
+      "cve": "CVE-2026-136270",
+      "repo": "CVE-2026-136270",
+      "what": "glibc gettext `OUTPUT_CHARSET` в `AT_SECURE` («glibchit»): UTF-7 оставляет перевод без NUL + heap reuse `gconv_parse_code` → контролируемая format string в setuid `su -l -p` → self-modifying `%hn`/`%hhn`: `_su.runuser=1`, `_su.restricted=0` → обход PAM и выполнение команды от root.",
+      "affected": "glibc 2.2–2.44 (с изменениями 2020: `91927b7c76`, `7d4ec75e11`); Debian 13 `<= 2.41-12+deb13u5`, Debian 12 `<= 2.36-9+deb12u14`; Ubuntu и др. дистрибутивы с glibc; исправлено upstream 2.45 (`360590d3b2339f1418e82806c334a3dffc7313e7`), backports 2.34–2.44; Debian 13 `2.41-12+deb13u6`, Debian 12 `2.36-9+deb12u15`, Ubuntu 22.04 `2.35-0ubuntu3.19`, 24.04 `2.39-0ubuntu8.13`.",
+      "impact": "CVSS 7.8 (CWE-134): локальное повышение привилегий до root через format string в setuid `su`; обход PAM-аутентификации, чтение `/etc/shadow`, выполнение команд от uid 0.",
+      "requirements": "Локальный uid 1000; setuid-root `/usr/bin/su` (util-linux 2.41.5-0+deb13u1 в лабе); уязвимая glibc + немецкий каталог `util-linux.mo` и локаль `en_US.UTF-8` (`util-linux-locales`, `locales-all`); ASLR-перебор (~1/4620 на exec; default 30k попыток/16 воркеров). PoC откалиброван под Debian 13.",
+      "status": "✅ Docker-лаба Debian 13 (`deb13u5`): root 3/3 запуска (3243/4554/14786 попыток); fixed `deb13u6`: 0/1000 (`authfail`); детект 2/2 PASS",
+      "category": "verified",
+      "url": "https://github.com/sweetpotatohack/CVE-2026-136270"
     }
   ]
 }
